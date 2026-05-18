@@ -1,0 +1,20 @@
+version: "3.8"
+services:
+  beacon-api:
+    build: ./beacon-api
+    ports: ["8000:8000"]
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+    volumes: [./data:/data]
+  variant-browser:
+    build: ./variant-browser
+    ports: ["3000:3000"]
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: shifa
+      POSTGRES_USER: shifa
+      POSTGRES_PASSWORD: shifa
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+volumes: {pgdata:}

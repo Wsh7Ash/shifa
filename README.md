@@ -1,1 +1,2 @@
-# Shifa - Open-Source Genomic Data Commons for Arab Populations
+# Shifa - Genomic Data Commons
+GA4GH Beacon API + Variant Browser for the region.
